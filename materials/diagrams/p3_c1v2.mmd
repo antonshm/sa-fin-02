@@ -1,0 +1,52 @@
+flowchart LR
+  CL(["Клиент"])
+  OPS(["Операционный<br/>менеджер"])
+  SUP(["Оператор<br/>поддержки"])
+  LAW(["Юрист<br/><i>новый стейкхолдер</i>"])
+
+  SYS["<b>Система честного обещания<br/>времени доставки</b><br/>версия 2 после правовых<br/>и ИБ-ограничений"]
+
+  ORD["Платформа заказов"]
+  DISP["Диспетчеризация"]
+  WMS["Учёт даркстора"]
+  NOTIF["Канал уведомлений"]
+  BILL["Платежи и бонусный счёт"]
+  MAPS["Картографический сервис"]
+  DWH["DWH и витрины"]
+
+  TERMS["<b>Реестр условий оферты</b><br/>версии текста обещания,<br/>дата вступления в силу"]
+  LIMIT["<b>Лимиты компенсаций</b><br/>дневной и месячный потолок,<br/>ручное подтверждение сверх лимита"]
+  AUDIT["<b>Журнал обещаний</b><br/>неизменяемая запись:<br/>что обещали и когда"]
+
+  CL --> SYS
+  OPS --> SYS
+  SUP --> SYS
+  LAW -->|"утверждает формулировку<br/>обещания и лимиты"| TERMS
+
+  ORD --> SYS
+  WMS --> SYS
+  DISP --> SYS
+  MAPS --> SYS
+
+  SYS --> ORD
+  SYS --> NOTIF
+  SYS --> DWH
+  SYS -->|"запрос на начисление<br/>в пределах лимита"| LIMIT
+  LIMIT --> BILL
+  TERMS -->|"действующая формулировка"| SYS
+  SYS -->|"пишет каждое обещание"| AUDIT
+  NOTIF --> CL
+
+  NOGEO["Показ точной геопозиции курьера<br/>клиенту запрещён ИБ:<br/>остаётся прогресс по этапам"]
+  SYS -.-> NOGEO
+
+  classDef sys fill:#1f3a5f,stroke:#16293f,color:#fff
+  classDef ext fill:#8894a3,stroke:#6b7685,color:#fff
+  classDef act fill:#ffffff,stroke:#5a6b7d,color:#1f3a5f
+  classDef new fill:#2d6a4f,stroke:#1f4d39,color:#fff
+  classDef ban fill:#8c3b3b,stroke:#6e2d2d,color:#fff
+  class SYS sys
+  class ORD,DISP,WMS,NOTIF,BILL,MAPS,DWH ext
+  class CL,OPS,SUP,LAW act
+  class TERMS,LIMIT,AUDIT new
+  class NOGEO ban

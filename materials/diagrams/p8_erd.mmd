@@ -1,0 +1,58 @@
+erDiagram
+  direction LR
+  PROMISE ||--o{ PROMISE_EVENT : "порождает"
+  PROMISE ||--o{ NOTIFICATION : "сопровождается"
+  PROMISE |o--o| BREACH : "может нарушаться"
+  PROMISE_TEXT ||--o{ PROMISE : "действует для"
+  BUFFER_PROFILE ||--o{ PROMISE : "применён в"
+  BREACH ||--|| BREACH_CATEGORY : "отнесено к"
+  PROMISE {
+    uuid promise_id PK
+    bigint order_id
+    uuid darkstore_id
+    timestamptz window_from
+    timestamptz window_to
+    int buffer_sec
+    uuid text_version_id FK
+    uuid buffer_profile_id FK
+    timestamptz created_at
+  }
+  PROMISE_TEXT {
+    uuid text_version_id PK
+    text wording
+    date valid_from
+    text approved_by
+  }
+  BUFFER_PROFILE {
+    uuid buffer_profile_id PK
+    uuid darkstore_id
+    int hour_slot
+    int buffer_sec
+    timestamptz valid_from
+  }
+  PROMISE_EVENT {
+    bigint event_id PK
+    uuid promise_id FK
+    text event_type
+    numeric risk_score
+    timestamptz occurred_at
+  }
+  NOTIFICATION {
+    uuid notification_id PK
+    uuid promise_id FK
+    text channel
+    timestamptz sent_at
+    text delivery_status
+    text reason_code
+  }
+  BREACH {
+    uuid breach_id PK
+    uuid promise_id FK
+    int delay_sec
+    char category FK
+    bool warned_in_advance
+  }
+  BREACH_CATEGORY {
+    char category PK
+    text title
+  }
