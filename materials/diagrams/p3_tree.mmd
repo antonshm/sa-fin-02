@@ -1,0 +1,33 @@
+flowchart TB
+  ROOT["<b>12% заказов в вечерний пик<br/>выходят за обещанное окно</b><br/>(выборка: 4 недели, 3 города)"]
+
+  A["A. Сборка в дарксторе<br/>дольше обещанного<br/><b>5,1 п.п.</b>"]
+  B["B. Курьер не назначен<br/>вовремя<br/><b>4,3 п.п.</b>"]
+  C["C. Дорога дольше<br/>прогноза<br/><b>1,9 п.п.</b>"]
+  D["D. Ошибка самого<br/>прогноза ETA<br/><b>0,7 п.п.</b>"]
+
+  A1["пик нагрузки на смену,<br/>очередь сборщиков"]
+  A2["товар не найден на полке,<br/>нужна замена"]
+  B1["нехватка курьеров<br/>в слоте 18:00-21:00"]
+  B2["курьер взял заказ,<br/>но не вышел"]
+  C1["погода и пробки<br/>не учтены в модели"]
+  D1["модель обучена<br/>на дневных данных"]
+
+  ROOT --> A --> A1
+  A --> A2
+  ROOT --> B --> B1
+  B --> B2
+  ROOT --> C --> C1
+  ROOT --> D --> D1
+
+  SILENT["<b>Усилитель:</b> в 70% таких заказов<br/>клиент не получает уведомления<br/>до момента опоздания"]
+  ROOT -.-> SILENT
+
+  classDef root fill:#1f3a5f,stroke:#16293f,color:#fff
+  classDef lvl1 fill:#2d6a4f,stroke:#1f4d39,color:#fff
+  classDef leaf fill:#ffffff,stroke:#5a6b7d,color:#1f3a5f
+  classDef warn fill:#8c3b3b,stroke:#6e2d2d,color:#fff
+  class ROOT root
+  class A,B,C,D lvl1
+  class A1,A2,B1,B2,C1,D1 leaf
+  class SILENT warn
